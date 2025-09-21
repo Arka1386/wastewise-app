@@ -191,7 +191,7 @@
 
 /* The main navigation bar container */
 .bottom-navigation {
-  position: absolute; /* Changed to absolute to stay within the mobile container */
+  position: sticky; /* Changed to absolute to stay within the mobile container */
   bottom: 0;
   left: 0;
   right: 0;

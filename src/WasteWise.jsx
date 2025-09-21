@@ -1,37 +1,19 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import WasteDataDashboard from './WasteDataDashboard';
 
 const WasteWise = () => {
   const [creditPoints, setCreditPoints] = useState(120);
   const [activeTab, setActiveTab] = useState('home');
-  const [greeting, setGreeting] = useState('');
 
-  // This useEffect hook will run once and fetch data from your server
-  useEffect(() => {
-    fetch('http://localhost:3001/api/greeting')
-      .then(response => response.json())
-      .then(data => {
-        setGreeting(data.message); 
-      })
-      .catch(error => console.error('Error fetching data:', error));
-  }, []);
+  // The old useEffect for fetching the greeting has been removed 
+  // because the dashboard now handles its own data.
 
   const handleRedeem = () => {
     alert("Redeem points functionality coming soon!");
   };
 
-  const handleWetWasteClick = () => {
-    alert("Navigating to Wet Waste details...");
-  };
-
-  const handleDryWasteClick = () => {
-    alert("Navigating to Dry Waste details...");
-  };
-
-  const setActiveTabBasedOnClick = (tabName) => {
-    setActiveTab(tabName);
-  };
+ 
 
   return (
     <div className="page-background">
@@ -49,16 +31,15 @@ const WasteWise = () => {
 
           {/* Main Content */}
           <div className="wastewise-content">
-          <WasteDataDashboard />
-            {/* Display the message from the server here */}
-            {/*greeting && <h3 style={{ textAlign: 'center', color: '#0056b3', marginBottom: '20px' }}>{greeting}</h3>*/}
+            {/* The dashboard is included correctly here */}
+            <WasteDataDashboard />
 
-            {/* Score Card */}
-            {<div className="wastewise-card score-card">
+            {/* Score Card (unnecessary braces removed) */}
+            <div className="wastewise-card score-card">
               <p>Your Segregation Score</p>
               <div className="score-number">82%</div>
               <p className="score-message">Good job applying correct segregation!</p>
-            </div>}
+            </div>
 
             {/* Credit Points Card */}
             <div className="wastewise-card">
@@ -72,27 +53,8 @@ const WasteWise = () => {
               </div>
             </div>
 
-            {/* Waste Details Card */}
-            
-            <div className="wastewise-card">
-            
-              <h2 className="card-title">Waste Details</h2>
-              <div className="waste-details-row" onClick={handleWetWasteClick}>
-                <span className="waste-type">Wet Waste</span>
-                <div className="waste-amount-container">
-                  <span className="waste-amount">4.2 kg</span>
-                  <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </div>
-              </div>
-              <div className="waste-details-row" onClick={handleDryWasteClick}>
-                <span className="waste-type">Dry Waste</span>
-                <div className="waste-amount-container">
-                  <span className="waste-amount">3.8 kg</span>
-                  <svg className="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </div>
-              </div>
-            </div> 
-          </div> 
+            {/* The duplicate dashboard component has been removed from here */}
+          </div>
 
           {/* Bottom Navigation */}
           <div className="bottom-navigation">
