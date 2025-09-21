@@ -187,80 +187,71 @@
   height: 16px;
   color: #999;
 }
+/* --- Start of New Navigation CSS --- */
 
-/* Bottom Navigation */
+/* The main navigation bar container */
 .bottom-navigation {
-  position: absolute;
+  position: absolute; /* Changed to absolute to stay within the mobile container */
   bottom: 0;
   left: 0;
   right: 0;
   background-color: #ffffff;
   border-top: 1px solid #e9ecef;
-  box-shadow: 0 -2px 12px rgba(0,0,0,0.1);
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 12px 0 20px 0;
-  z-index: 1000;
+  padding: 12px 0; /* Adjusted padding slightly */
+  border-bottom-left-radius: 24px; /* Match container rounding */
+  border-bottom-right-radius: 24px; /* Match container rounding */
 }
 
+/* Base style for each navigation item */
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  transition: all 0.2s;
-  padding: 8px 16px;
+  color: #666; /* Default color for icon and text */
 }
 
-.nav-item.active .nav-icon {
-  color: #20b2aa;
-}
-
-.nav-item.active .nav-label {
-  color: #20b2aa;
-  font-weight: 600;
-}
-
+/* Base style for icons */
 .nav-icon {
   width: 24px;
   height: 24px;
-  color: #999;
   margin-bottom: 4px;
-  transition: color 0.2s;
 }
 
+/* Base style for labels */
 .nav-label {
   font-size: 12px;
-  color: #666;
   font-weight: 500;
-  transition: color 0.2s;
 }
 
-.nav-item.primary {
-  position: relative;
-}
-
-.nav-item.primary .nav-icon-container {
-  background-color: #20b2aa;
+/* The circular container for the Report icon */
+.nav-icon-container {
   border-radius: 50%;
   padding: 12px;
   margin-bottom: 4px;
-  box-shadow: 0 4px 12px rgba(32, 178, 170, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e9ecef; /* Default gray background */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.nav-item.primary .nav-icon {
-  color: #ffffff;
-  width: 20px;
-  height: 20px;
-}
+/* --- LOGIC FOR THE ACTIVE STATE --- */
 
-.nav-item.primary .nav-label {
-  color: #20b2aa;
+/* When ANY nav-item is active, change its color */
+.nav-item.active {
+  color: #20b2aa; /* Your active turquoise color */
   font-weight: 600;
 }
 
-/* Add bottom padding to content to account for fixed navigation */
-.wastewise-content {
-  padding: 24px 20px 100px 20px;
+/* WHEN the Report nav-item is active, change its container's background and icon color */
+.nav-item.active .nav-icon-container {
+  background-color: #20b2aa; /* Active turquoise background */
+  color: #ffffff; /* Make the SVG icon inside white */
+  box-shadow: 0 4px 12px rgba(32, 178, 170, 0.3);
 }
+
+/* --- End of New Navigation CSS --- */
